@@ -1,5 +1,6 @@
 using System;
 using System.Windows.Forms;
+using ChineseMedicineManagement.WinForms.Auth;
 
 namespace ChineseMedicineManagement.WinForms
 {
@@ -15,7 +16,8 @@ namespace ChineseMedicineManagement.WinForms
                 var dr = login.ShowDialog();
                 if (dr == DialogResult.OK)
                 {
-                    Application.Run(new MainForm());
+                    // pass the logged-in role and display name to MainForm so UI can adapt
+                    Application.Run(new MainForm(login.LoggedInRole, login.DisplayName));
                 }
             }
         }
